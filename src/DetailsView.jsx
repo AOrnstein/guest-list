@@ -1,18 +1,12 @@
 import { useState, useEffect } from "react";
 import View from "./View";
+import { getGuest } from "./api/guests";
 
 export default function DetailsView({ selectedId, setSelectedId }) {
   const [guest, setGuest] = useState(null);
   useEffect(() => {
     const syncGuest = async () => {
-      const data = {
-        id: 1,
-        name: "Penny Nickel",
-        email: "penny@quarter.com",
-        phone: "123-456-7890",
-        bio: "oatmeal advocate",
-        job: "Global Accounts Engineer",
-      };
+      const data = await getGuest(selectedId);
       setGuest(data);
     };
 
